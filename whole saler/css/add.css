@@ -1,0 +1,17 @@
+body {
+  background-color: #f8f9fa;
+}
+
+#cart-items .list-group-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.item-details {
+  flex-grow: 1;
+}
+
+.btn-remove {
+  margin-left: 1rem;
+}

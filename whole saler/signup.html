@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sign Up</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      padding-top: 50px;
+      background-color: #f4f7fc;
+    }
+    .signup-container {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 30px;
+      background-color: white;
+      border-radius: 8px;
+      box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+    }
+    #logoPreview {
+      display: none;
+      width: 80px;
+      height: 80px;
+      object-fit: contain;
+      border: 1px solid #ccc;
+    }
+    .form-text {
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div class="signup-container">
+    <h2 class="text-center mb-4">Sign Up</h2>
+    <form id="signup-form">
+
+      <!-- Username -->
+      <div class="mb-3">
+        <label for="username" class="form-label">Username<span class="text-danger">*</span></label>
+        <input type="text" class="form-control" id="username" required placeholder="Enter your username">
+      </div>
+
+      <!-- Email -->
+      <div class="mb-3">
+        <label for="email" class="form-label">Email<span class="text-danger">*</span></label>
+        <input type="email" class="form-control" id="email" required placeholder="Enter your email">
+      </div>
+
+      <!-- GST Input + Button + Logo -->
+      <div class="mb-3">
+        <label for="gst" class="form-label">GST Number<span class="text-danger">*</span></label>
+        <div class="input-group">
+          <input type="text" class="form-control" id="gst" required placeholder="Enter GST Number"
+                 pattern="^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z]{1}[1-9A-Z]{1}Z[0-9A-Z]{1}$"
+                 title="Enter a valid 15-character GST number">
+          <button class="btn btn-outline-secondary" type="button" id="verifyGSTBtn">Verify GST</button>
+        </div>
+        <div class="form-text">GST number should be valid as per government records.</div>
+        <div class="mt-2 d-flex align-items-center">
+          <img id="logoPreview" src="" alt="Company Logo" class="me-3"/>
+          <input type="text" class="form-control" id="hospitalName" placeholder="Hospital Name" readonly>
+        </div>
+      </div>
+
+      <!-- Hospital Type -->
+      <div class="mb-3">
+        <label for="hospitalType" class="form-label">Hospital Type</label>
+        <select class="form-control" id="hospitalType" required>
+          <option value="">Select Type</option>
+          <option value="Government">Government</option>
+          <option value="Private">Private</option>
+        </select>
+      </div>
+
+      <!-- Address -->
+      <div class="mb-3">
+        <label for="hospitalAddress" class="form-label">Address</label>
+        <textarea class="form-control" id="hospitalAddress" rows="2" required placeholder="Enter Address"></textarea>
+      </div>
+
+      <!-- Password -->
+      <div class="mb-3">
+        <label for="password" class="form-label">Password</label>
+        <input type="password" class="form-control" id="password" required placeholder="Enter password">
+      </div>
+
+      <div class="mb-3">
+        <label for="confirm-password" class="form-label">Confirm Password</label>
+        <input type="password" class="form-control" id="confirm-password" required placeholder="Re-enter password">
+        <div class="form-text text-danger" id="passwordMismatch" style="display: none;">Passwords do not match.</div>
+      </div>
+
+      <!-- Submit Button -->
+      <button type="submit" class="btn btn-primary w-100">Sign Up</button>
+    </form>
+
+    <p class="mt-3 text-center">Already have an account? <a href="login.html">Login</a></p>
+  </div>
+</div>
+
+<script>
+document.getElementById("signup-form").addEventListener("submit", function (event) {
+  event.preventDefault();
+
+  const username = document.getElementById("username").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const gst = document.getElementById("gst").value.trim().toUpperCase();
+  const hospital = document.getElementById("hospitalName").value.trim();
+  const hospitalType = document.getElementById("hospitalType").value;
+  const hospitalAddress = document.getElementById("hospitalAddress").value.trim();
+  const password = document.getElementById("password").value;
+  const confirmPassword = document.getElementById("confirm-password").value;
+  const mismatchText = document.getElementById("passwordMismatch");
+
+  if (password !== confirmPassword) {
+    mismatchText.style.display = "block";
+    return;
+  } else {
+    mismatchText.style.display = "none";
+  }
+
+  const payload = {
+    username,
+    email,
+    gst,
+    hospital,
+    hospitalType,
+    hospitalAddress,
+    password
+  };
+
+  fetch("signup.php", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload)
+  })
+  .then(response => response.json())
+  .then(data => {
+    if (data.status === "success") {
+      alert("Signup successful! Redirecting to login...");
+      window.location.href = "login.html";
+    } else {
+      alert("Error: " + data.message);
+    }
+  })
+  .catch(error => {
+    console.error("Signup error:", error);
+    alert("An error occurred. Please try again.");
+  });
+});
+</script>
+
+
+</body>
+</html>

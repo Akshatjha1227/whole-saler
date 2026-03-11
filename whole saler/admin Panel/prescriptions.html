@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Prescriptions - Pharmacy Admin Panel</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #c3cfe2, #c3cce2);
+    }
+    .sidebar {
+      width: 220px;
+      height: 100vh;
+      position: fixed;
+      background-color: #5e60ce;
+      color: white;
+      padding: 20px;
+    }
+    .sidebar h2 {
+      font-size: 22px;
+      margin-bottom: 20px;
+    }
+    .sidebar ul {
+      list-style: none;
+      padding: 0;
+    }
+    .sidebar ul li {
+      margin-bottom: 15px;
+    }
+    .nav-link {
+      color: white;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      font-size: 16px;
+      padding: 8px 10px;
+      border-radius: 6px;
+      transition: background 0.3s;
+    }
+    .nav-link:hover {
+      background-color: #4b4dcf;
+    }
+    .nav-link.active {
+      background-color: #4345c4;
+    }
+    .nav-icon {
+      margin-right: 10px;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      width: calc(100% - 240px);
+      background-color: white;
+      padding: 10px 20px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      z-index: 99;
+      margin-left: 240px;
+    }
+    .topbar-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .topbar-title {
+      font-size: 20px;
+      font-weight: bold;
+      color: #5e60ce;
+    }
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .topbar-actions button {
+      background: #f0f0f0;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s;
+      font-size: 14px;
+    }
+    .topbar-actions button:hover {
+      background: #e0e0e0;
+    }
+
+    .main {
+      margin-left: 240px;
+      padding: 20px;
+      min-height: 100vh;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    .search-container {
+      margin-bottom: 20px;
+    }
+    input[type="search"] {
+      width: 300px;
+      padding: 10px;
+      font-size: 16px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      transition: border-color 0.3s;
+    }
+    input[type="search"]:focus {
+      border-color: #5e60ce;
+      outline: none;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background-color: white;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    th, td {
+      padding: 12px;
+      text-align: left;
+      border-bottom: 1px solid #ddd;
+    }
+    th {
+      background-color: #f5f5f5;
+    }
+    tr:hover {
+      background-color: #f0f4ff;
+    }
+
+    .status {
+      padding: 5px 12px;
+      border-radius: 12px;
+      font-weight: bold;
+      color: white;
+      display: inline-block;
+      font-size: 14px;
+    }
+    .status.pending {
+      background-color: #ffb703;
+    }
+    .status.completed {
+      background-color: #06d6a0;
+    }
+    .status.cancelled {
+      background-color: #e63946;
+    }
+
+    @media (max-width: 768px) {
+      .main {
+        margin-left: 0;
+        padding: 10px;
+      }
+      .topbar {
+        margin-left: 0;
+        width: 100%;
+      }
+      table, thead, tbody, th, td, tr {
+        display: block;
+      }
+      thead tr {
+        display: none;
+      }
+      tr {
+        margin-bottom: 20px;
+        border-radius: 10px;
+        background-color: white;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        padding: 10px;
+      }
+      td {
+        border: none;
+        padding: 8px 10px;
+        position: relative;
+        padding-left: 50%;
+        text-align: right;
+      }
+      td::before {
+        position: absolute;
+        left: 15px;
+        width: 45%;
+        padding-left: 10px;
+        font-weight: bold;
+        text-align: left;
+        content: attr(data-label);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <nav class="sidebar" aria-label="Primary">
+    <h2>Admin Panel</h2>
+    <ul class="nav-menu" role="menu">
+      <li><a href="admin.html" class="nav-link"><span class="nav-icon">📊</span> Dashboard</a></li>
+      <li><a href="inventory.html" class="nav-link"><span class="nav-icon">💊</span> Inventory</a></li>
+      <li><a href="prescriptions.html" class="nav-link active"><span class="nav-icon">📋</span> Prescriptions</a></li>
+      <li><a href="customers.html" class="nav-link"><span class="nav-icon">👥</span> Customers</a></li>
+      <li><a href="orders.html" class="nav-link"><span class="nav-icon">📦</span> Orders</a></li>
+      <li><a href="reports.html" class="nav-link"><span class="nav-icon">📈</span> Reports</a></li>
+      <li><a href="profile.html" class="nav-link"><span class="nav-icon">👤</span> Profile</a></li>
+      <li><a href="settings.html" class="nav-link"><span class="nav-icon">⚙️</span> Settings</a></li>
+    </ul>
+  </nav>
+
+  <!-- Topbar -->
+  <div class="topbar">
+    <div class="topbar-content">
+      <div class="topbar-title">Prescriptions</div>
+      <div class="topbar-actions">
+        <button onclick="location.href='notification.html'">🔔</button>
+        <button onclick="location.href='profile_update.html'">👤 Profile</button>
+        <button onclick="location.href='login.html'">⏻ Logout</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main -->
+  <div class="main">
+    <h1>Prescriptions</h1>
+
+    <div class="search-container">
+      <input type="search" id="searchInput" placeholder="Search by Patient or Medicine..." />
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Patient Name</th>
+          <th>Medicine</th>
+          <th>Quantity</th>
+          <th>Date</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody id="prescriptionsBody">
+        <!-- JS will insert rows here -->
+      </tbody>
+    </table>
+  </div>
+
+  <script>
+    async function fetchPrescriptions(search = "") {
+      try {
+        const response = await fetch('fetch_prescriptions.php?search=' + encodeURIComponent(search));
+        if (!response.ok) throw new Error('Network response was not OK');
+        const data = await response.json();
+        renderPrescriptions(data);
+      } catch (err) {
+        console.error(err);
+        document.getElementById("prescriptionsBody").innerHTML = 
+          `<tr><td colspan="5" style="text-align:center; padding:20px;">Error loading prescriptions</td></tr>`;
+      }
+    }
+
+    function renderPrescriptions(prescriptions) {
+      const tbody = document.getElementById("prescriptionsBody");
+      tbody.innerHTML = "";
+
+      if (!prescriptions || prescriptions.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; padding:20px;">No prescriptions found</td></tr>`;
+        return;
+      }
+
+      prescriptions.forEach(p => {
+        tbody.innerHTML += `
+          <tr>
+            <td data-label="Patient Name">${p.patient}</td>
+            <td data-label="Medicine">${p.medicine}</td>
+            <td data-label="Quantity">${p.quantity}</td>
+            <td data-label="Date">${p.date}</td>
+            <td data-label="Status">
+              <span class="status ${p.status.toLowerCase()}">${p.status.charAt(0).toUpperCase() + p.status.slice(1)}</span>
+            </td>
+          </tr>
+        `;
+      });
+    }
+
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      fetchPrescriptions(e.target.value);
+    });
+
+    document.addEventListener("DOMContentLoaded", () => {
+      fetchPrescriptions();
+    });
+  </script>
+
+</body>
+</html>

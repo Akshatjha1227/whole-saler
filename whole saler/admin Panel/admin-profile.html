@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin Profile - Pharmacy Admin</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body, html {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background: #f5f8fa;
+    }
+
+    .admin-container {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      width: 220px;
+      background-color: #003366;
+      color: #fff;
+      padding: 20px;
+    }
+
+    .sidebar h2 {
+      text-align: center;
+      margin-bottom: 30px;
+      font-weight: 700;
+    }
+
+    .sidebar ul {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .sidebar ul li {
+      margin-bottom: 15px;
+    }
+
+    .sidebar ul li a {
+      color: #cfd8dc;
+      text-decoration: none;
+      font-weight: 600;
+      display: block;
+      padding: 8px 12px;
+      border-radius: 6px;
+      transition: background-color 0.3s ease;
+    }
+
+    .sidebar ul li a:hover,
+    .sidebar ul li a.active {
+      background-color: #005599;
+      color: #fff;
+    }
+
+    .main-content {
+      flex-grow: 1;
+      padding: 40px;
+      background-color: #e6f0ff;
+    }
+
+    .main-content h1 {
+      color: #003366;
+      margin-bottom: 30px;
+    }
+
+    .profile-card {
+      max-width: 400px;
+      margin: 0 auto;
+      text-align: center;
+      padding: 30px 20px;
+      border-radius: 10px;
+      background-color: #fff;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    .profile-photos {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 25px;
+      align-items: center;
+    }
+
+    .photo-container {
+      text-align: center;
+    }
+
+    .owner-photo {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #006699;
+      display: block;
+      margin: 0 auto 8px auto;
+    }
+
+    .photo-label {
+      font-weight: 600;
+      color: #555;
+      font-size: 14px;
+    }
+
+    .company-logo {
+      width: 70px;
+      height: 70px;
+      object-fit: contain;
+      margin: 0 auto 15px auto;
+      display: block;
+      border-radius: 6px;
+    }
+
+    .profile-card h2 {
+      margin: 10px 0 20px;
+      color: #003366;
+    }
+
+    .label {
+      font-weight: 600;
+      color: #555;
+      margin: 10px 0 4px 0;
+      text-align: left;
+    }
+
+    .profile-card p {
+      margin: 0 0 15px 0;
+      font-size: 16px;
+      color: #333;
+      text-align: left;
+    }
+
+    .back-button {
+      background-color: #003366;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+      width: 100%;
+      transition: background-color 0.3s ease;
+    }
+
+    .back-button:hover {
+      background-color: #005599;
+    }
+  </style>
+</head>
+<body>
+  <div class="admin-container">
+    <aside class="sidebar">
+      <h2>Pharmacy Admin</h2>
+      <ul>
+        <li><a href="admin.html">Dashboard</a></li>
+        <li><a href="manage-medicines.html">Manage Medicines</a></li>
+        <li><a href="manage-orders.html">Manage Orders</a></li>
+        <li><a href="view-customers.html">View Customers</a></li>
+        <li><a href="analytics.html">Reports & Analytics</a></li>
+        <li><a href="notifications.html">Notifications</a></li>
+        <li><a href="admin-profile.html" class="active">Profile</a></li>
+        <li><a href="#" onclick="logout()">Logout</a></li>
+      </ul>
+    </aside>
+
+    <main class="main-content">
+      <h1>Admin Profile</h1>
+      <div class="profile-card">
+        <div class="profile-photos">
+          <div class="photo-container">
+            <img id="ownerImage" src="" alt="Owner Profile Image" class="owner-photo" />
+            <div class="photo-label">Owner Photo</div>
+          </div>
+        </div>
+
+        <img id="companyImage" src="" alt="Company Logo" class="company-logo" />
+        <h2 id="companyName">Pharmacy Name</h2>
+
+        <p class="label">License Number:</p>
+        <p id="licenseNumber">PHARMAXXXXXX</p>
+
+        <p class="label">Owner Name:</p>
+        <p id="ownerName">Owner XYZ</p>
+
+        <button class="back-button" onclick="logout()">Logout</button>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const licenseNo = localStorage.getItem("licenseNumber");
+
+    const companyData = {
+      "PHARMA123456": {
+        name: "City Hospital Pharmacy",
+        image: "https://via.placeholder.com/70x70.png?text=City",
+        owner: "Dr. Anil Sharma"
+      },
+      "PHARMA654321": {
+        name: "Apollo Medical Center",
+        image: "https://via.placeholder.com/70x70.png?text=Apollo",
+        owner: "Dr. Neha Kapoor"
+      },
+      "PHARMA000999": {
+        name: "Green Life Pharmacy",
+        image: "https://via.placeholder.com/70x70.png?text=Green",
+        owner: "Dr. Vivek Raj"
+      }
+    };
+
+    const ownerImage = document.getElementById('ownerImage');
+    const companyImage = document.getElementById('companyImage');
+    const companyName = document.getElementById('companyName');
+    const licenseNumber = document.getElementById('licenseNumber');
+    const ownerName = document.getElementById('ownerName');
+
+    if (!licenseNo || !companyData[licenseNo]) {
+      alert("No valid license found. Please login again.");
+      window.location.href = "login.html";
+    } else {
+      const company = companyData[licenseNo];
+      ownerImage.src = "https://via.placeholder.com/150.png?text=Owner+Photo";
+      companyImage.src = company.image;
+      companyName.textContent = company.name;
+      licenseNumber.textContent = licenseNo;
+      ownerName.textContent = company.owner;
+    }
+
+    function logout() {
+      if (confirm("Are you sure you want to logout?")) {
+        localStorage.removeItem("licenseNumber");
+        alert("Logged out successfully!");
+        window.location.href = "login.html";
+      }
+    }
+  </script>
+</body>
+</html>

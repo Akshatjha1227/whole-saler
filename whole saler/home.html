@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pharmacy</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet" />
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+  <div class="container-fluid">
+    <a class="navbar-brand d-flex align-items-center" href="home.html">
+      <img src="img/logo.png" alt="logo" width="40" />
+      <span class="ms-2 fw-bold fs-4">Pharmacy</span>
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+      aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse justify-content-between" id="navbarNav">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link active" href="home.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="order.html">Order</a></li>
+        <li class="nav-item"><a class="nav-link" href="cart.html">Cart</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+      </ul>
+
+      <form class="d-flex me-3" role="search">
+        <input class="form-control" type="search" placeholder="Search" aria-label="Search" />
+        <button class="btn btn-outline-success ms-2" type="submit">Search</button>
+      </form>
+
+      <!-- Profile Dropdown -->
+      <div class="dropdown">
+        <button class="btn btn-light dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+          <i class="bi bi-person-fill"></i> Profile
+        </button>
+        <ul class="dropdown-menu dropdown-menu-end">
+          <li><a class="dropdown-item" href="profile.html">Profile</a></li>
+          <li><a class="dropdown-item" href="settings.html">Settings</a></li>
+          <li><hr class="dropdown-divider" /></li>
+          <li><a class="dropdown-item" href="login.html">Login</a></li>
+          <li><a class="dropdown-item" href="signup.html">Signup</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- Medicines Section -->
+<section class="container my-5">
+  <h2 class="text-center mb-4 fw-bold">Available Medicines</h2>
+  <div class="row" id="medicine-container"></div>
+</section>
+
+<!-- Syringe Section -->
+<section class="container my-5">
+  <h2 class="text-center mb-4 fw-bold">Available Syringe</h2>
+  <div class="row" id="syringe-container"></div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-dark text-white p-4 mt-5">
+  <div class="container d-flex justify-content-between flex-wrap">
+    <div class="mb-3">
+      <h5>PharmacyAtEase</h5>
+      <p>Your reliable pharmacy partner. Order medicines and health products at your convenience.</p>
+    </div>
+    <div class="mb-3">
+      <h6>Quick Links</h6>
+      <ul class="list-unstyled">
+        <li><a href="home.html" class="text-white text-decoration-none">Home</a></li>
+        <li><a href="order.html" class="text-white text-decoration-none">Order</a></li>
+        <li><a href="cart.html" class="text-white text-decoration-none">Cart</a></li>
+        <li><a href="about.html" class="text-white text-decoration-none">About</a></li>
+      </ul>
+    </div>
+    <div class="mb-3">
+      <h6>Contact Us</h6>
+      <p>Email: support@pharmacyatease.com</p>
+      <p>Phone: +91 9876543210</p>
+    </div>
+  </div>
+</footer>
+
+<!-- JavaScript -->
+<script>
+  const medicines = [
+    { name: "Paracetamol", price: 25, desc: "Reduces fever and relieves pain.", img: "img/product/item.jpg" },
+    { name: "Ibuprofen", price: 30, desc: "Used for pain relief and inflammation.", img: "img/product/item2.jpg" },
+    { name: "Vitamin C", price: 50, desc: "Boosts immunity and skin health.", img: "img/product/item3.jpg" },
+    { name: "Amoxicillin", price: 50, desc: "Treats bacterial infections.", img: "img/product/item4.jpg" },
+    { name: "Cough Syrup", price: 50, desc: "Suppresses cough and clears mucus.", img: "img/product/item5.jpg" },
+    { name: "Antacid", price: 50, desc: "Neutralizes stomach acid.", img: "img/product/item6.jpg" },
+    { name: "Loratadine", price: 50, desc: "Treats allergy symptoms.", img: "img/product/item7.jpg" },
+    { name: "Zinc Tablets", price: 50, desc: "Treats zinc deficiency.", img: "img/product/item8.jpg" },
+    { name: "Multivitamins", price: 50, desc: "Overall health supplement.", img: "img/product/item9.jpg" },
+    { name: "Pain Relief Gel", price: 50, desc: "Relieves body pain quickly.", img: "img/product/item10.jpg" },
+    { name: "Vitamin D3", price: 50, desc: "Boosts bone strength.", img: "img/product/item11.webp" },
+    { name: "Omega 3", price: 50, desc: "Good for heart and joints.", img: "img/product/item12.webp" },
+  ];
+
+  const syringes = [
+    { name: "10ml Syringe with Needle", price: 12, desc: "Used for larger volume injections.", img: "img/product2/item.jpg" },
+    { name: "20ml Syringe (No Needle)", price: 15, desc: "Ideal for fluid transfer.", img: "img/product2/item2.jpg" },
+    { name: "Auto-Disable Syringe", price: 18, desc: "Enhances vaccine safety.", img: "img/product2/item3.jpg" },
+    { name: "Prefilled Syringe (Saline)", price: 25, desc: "Sterile saline syringe.", img: "img/product2/item4.jpg" },
+  ];
+
+  function createCard(product) {
+    return `
+      <div class="col-md-3 mb-4">
+        <div class="card h-100 text-center p-3">
+          <img src="${product.img}" class="card-img-top" alt="${product.name}">
+          <div class="card-body">
+            <h5 class="card-title">${product.name}</h5>
+            <h6 class="text-success">₹${product.price}</h6>
+            <p class="card-text">${product.desc}</p>
+            <div class="d-flex justify-content-around">
+              <button class="btn btn-success buy-now" 
+                      data-name="${product.name}" 
+                      data-price="${product.price}" 
+                      data-desc="${product.desc}" 
+                      data-img="${product.img}">
+                Buy Now
+              </button>
+              <button class="btn btn-outline-success add-to-cart" 
+                      data-name="${product.name}" 
+                      data-price="${product.price}" 
+                      data-desc="${product.desc}" 
+                      data-img="${product.img}">
+                Add to Cart
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  // Render products
+  document.getElementById("medicine-container").innerHTML = medicines.map(createCard).join("");
+  document.getElementById("syringe-container").innerHTML = syringes.map(createCard).join("");
+
+  // Add to Cart and Buy Now
+ document.addEventListener("click", function (e) {
+  const getProductId = (name) => {
+    // Replace this with actual ID retrieval from backend in a real system
+    return name.includes("Syringe") ? 20 : 10; // Dummy IDs
+  };
+
+  if (e.target.classList.contains("add-to-cart")) {
+    const name = e.target.dataset.name;
+    const quantity = 1;
+    const product_id = getProductId(name);
+
+    fetch("backend/add_to_cart.php", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ product_id, quantity })
+    })
+    .then(res => res.json())
+    .then(data => {
+      alert(`${name} added to cart`);
+    });
+  }
+
+  if (e.target.classList.contains("buy-now")) {
+    const name = e.target.dataset.name;
+    const quantity = 1;
+    const product_id = getProductId(name);
+
+    fetch("backend/buy_now.php", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ product_id, quantity })
+    })
+    .then(res => res.json())
+    .then(data => {
+      window.location.href = "order.html";
+    });
+  }
+});
+
+</script>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

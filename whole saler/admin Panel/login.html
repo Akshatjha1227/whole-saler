@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pharmacy Admin Panel - Login</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .login-container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 450px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .logo {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(45deg, #4CAF50, #45a049);
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: white;
+        }
+
+        .login-header h1 {
+            color: #333;
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+
+        .login-header p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e1e1e1;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.8);
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .form-group input.error {
+            border-color: #e74c3c;
+            animation: shake 0.3s ease-in-out;
+        }
+
+        .form-group input.success {
+            border-color: #4CAF50;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        .error-message {
+            color: #e74c3c;
+            font-size: 12px;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .success-message {
+            color: #4CAF50;
+            font-size: 12px;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .license-info {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 10px;
+            display: none;
+        }
+
+        .license-info h4 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .license-detail {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+            font-size: 12px;
+        }
+
+        .license-detail span:first-child {
+            color: #666;
+        }
+
+        .license-detail span:last-child {
+            color: #333;
+            font-weight: 500;
+        }
+
+        .remember-forgot {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            font-size: 14px;
+        }
+
+        .remember-me {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .remember-me input[type="checkbox"] {
+            width: auto;
+        }
+
+        .forgot-password {
+            color: #667eea;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .forgot-password:hover {
+            color: #5a6fd8;
+            text-decoration: underline;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        .login-btn:active {
+            transform: translateY(0);
+        }
+
+        .login-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .loading {
+            display: none;
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-top: 2px solid white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-right: 10px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .alert {
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .alert.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .alert.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid #e1e1e1;
+            color: #666;
+            font-size: 12px;
+        }
+
+        .license-search-btn {
+            background: #17a2b8;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 6px;
+            font-size: 12px;
+            cursor: pointer;
+            margin-top: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .license-search-btn:hover {
+            background: #138496;
+        }
+
+        @media (max-width: 480px) {
+            .login-container {
+                padding: 30px 20px;
+            }
+            
+            .login-header h1 {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-header">
+            <div class="logo">⚕</div>
+            <h1>Pharmacy Admin Panel</h1>
+            <p>Please sign in to your account</p>
+        </div>
+
+        <div class="alert" id="alertMessage"></div>
+
+        <form id="loginForm">
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" required />
+                <div class="error-message" id="emailError">Please enter a valid email address</div>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" required />
+                <div class="error-message" id="passwordError">Password must be at least 6 characters</div>
+            </div>
+
+            <div class="form-group">
+                <label for="licenseNumber">License Number</label>
+                <input type="text" id="licenseNumber" name="licenseNumber" placeholder="Enter pharmacy license number" required />
+                <button type="button" class="license-search-btn" id="searchLicenseBtn">Verify License</button>
+                <div class="error-message" id="licenseError">Please enter a valid license number</div>
+                <div class="success-message" id="licenseSuccess">License verified</div>
+            </div>
+
+            <div class="license-info" id="licenseInfo">
+                <h4>License Information</h4>
+                <div class="license-detail"><span>Status:</span> <span id="licenseStatus"></span></div>
+                <div class="license-detail"><span>Pharmacy Name:</span> <span id="pharmacyName"></span></div>
+                <div class="license-detail"><span>Owner Name:</span> <span id="ownerName"></span></div>
+                <div class="license-detail"><span>Expiry Date:</span> <span id="expiryDate"></span></div>
+            </div>
+
+            <div class="remember-forgot">
+                <div class="remember-me">
+                    <input type="checkbox" id="rememberMe" />
+                    <label for="rememberMe">Remember me</label>
+                </div>
+                <a href="#" class="forgot-password">Forgot password?</a>
+            </div>
+
+            <button type="submit" class="login-btn" id="loginBtn">
+                <div class="loading" id="loadingSpinner"></div>
+                Login
+            </button>
+        </form>
+
+        <div class="footer">
+            &copy; 2025 SalerMedical Pharmacy Admin Panel
+        </div>
+    </div>
+
+    <script>
+        const loginForm = document.getElementById('loginForm');
+        const emailInput = document.getElementById('email');
+        const passwordInput = document.getElementById('password');
+        const licenseInput = document.getElementById('licenseNumber');
+        const licenseError = document.getElementById('licenseError');
+        const licenseSuccess = document.getElementById('licenseSuccess');
+        const licenseInfoDiv = document.getElementById('licenseInfo');
+        const licenseStatusSpan = document.getElementById('licenseStatus');
+        const pharmacyNameSpan = document.getElementById('pharmacyName');
+        const ownerNameSpan = document.getElementById('ownerName');
+        const expiryDateSpan = document.getElementById('expiryDate');
+        const searchLicenseBtn = document.getElementById('searchLicenseBtn');
+        const alertMessage = document.getElementById('alertMessage');
+        const loadingSpinner = document.getElementById('loadingSpinner');
+        const loginBtn = document.getElementById('loginBtn');
+
+        let currentLicenseData = null;
+
+        // Simulated license database
+        const licenseDatabase = {
+            'PH001234': {
+                licenseNumber: 'PH001234',
+                pharmacyName: 'MediCare Pharmacy',
+                ownerName: 'Dr. Rajesh Kumar',
+                status: 'Active',
+                expiryDate: '2026-03-15',
+                email: 'admin@medicare.com',
+                password: 'admin123'
+            },
+            'PH005678': {
+                licenseNumber: 'PH005678',
+                pharmacyName: 'Health Plus Pharmacy',
+                ownerName: 'Dr. Priya Sharma',
+                status: 'Active',
+                expiryDate: '2025-12-20',
+                email: 'admin@healthplus.com',
+                password: 'health123'
+            },
+            'PH009876': {
+                licenseNumber: 'PH009876',
+                pharmacyName: 'City Medical Store',
+                ownerName: 'Dr. Amit Singh',
+                status: 'Expired',
+                expiryDate: '2024-11-10',
+                email: 'admin@citymedical.com',
+                password: 'city123'
+            }
+        };
+        // Helper: Show alert
+        function showAlert(message, type = '') {
+            if (!message) {
+                alertMessage.style.display = 'none';
+                alertMessage.textContent = '';
+                alertMessage.className = 'alert';
+                return;
+            }
+            alertMessage.textContent = message;
+            alertMessage.className = 'alert ' + (type === 'error' ? 'error' : 'success');
+            alertMessage.style.display = 'block';
+        }
+
+        // Show/hide loading spinner on button
+        function showLoading() {
+            loadingSpinner.style.display = 'inline-block';
+            loginBtn.disabled = true;
+        }
+
+        function hideLoading() {
+            loadingSpinner.style.display = 'none';
+            loginBtn.disabled = false;
+        }
+
+        // Validate email format
+        function isValidEmail(email) {
+            const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return regex.test(email);
+        }
+
+        // Validate form fields & license
+        function validateForm() {
+            let valid = true;
+
+            // Email
+            if (!emailInput.value.trim() || !isValidEmail(emailInput.value.trim())) {
+                emailInput.classList.add('error');
+                valid = false;
+            } else {
+                emailInput.classList.remove('error');
+            }
+
+            // Password (min 6 chars)
+            if (!passwordInput.value || passwordInput.value.length < 6) {
+                passwordInput.classList.add('error');
+                valid = false;
+            } else {
+                passwordInput.classList.remove('error');
+            }
+
+            // License must be verified and active
+            if (!currentLicenseData) {
+                showAlert('Please verify your license number before login.', 'error');
+                valid = false;
+            } else if (currentLicenseData.status !== 'Active') {
+                showAlert('Your license is not active. Please contact support.', 'error');
+                valid = false;
+            } else {
+                // Clear any previous alert related to license
+                showAlert('');
+            }
+
+            return valid;
+        }
+
+        // License verification function
+        function verifyLicense(licenseNumber) {
+            return new Promise((resolve, reject) => {
+                // Simulate server delay
+                setTimeout(() => {
+                    const license = licenses.find(l => l.licenseNumber.toUpperCase() === licenseNumber.toUpperCase());
+                    if (license) {
+                        resolve(license);
+                    } else {
+                        reject(new Error('License number not found'));
+                    }
+                }, 700);
+            });
+        }
+
+        // Show license info on UI
+        function displayLicenseInfo(license) {
+            licenseInfoDiv.style.display = 'block';
+            licenseStatusSpan.textContent = license.status;
+            pharmacyNameSpan.textContent = license.pharmacyName;
+            ownerNameSpan.textContent = license.ownerName;
+            expiryDateSpan.textContent = license.expiryDate;
+
+            if (license.status === 'Active') {
+                licenseStatusSpan.style.color = '#4CAF50';
+                licenseSuccess.style.display = 'block';
+                licenseError.style.display = 'none';
+            } else {
+                licenseStatusSpan.style.color = '#e74c3c';
+                licenseSuccess.style.display = 'none';
+                licenseError.textContent = 'License is expired or inactive.';
+                licenseError.style.display = 'block';
+            }
+        }
+
+        // Clear license info
+        function clearLicenseInfo() {
+            licenseInfoDiv.style.display = 'none';
+            licenseStatusSpan.textContent = '';
+            pharmacyNameSpan.textContent = '';
+            ownerNameSpan.textContent = '';
+            expiryDateSpan.textContent = '';
+            licenseSuccess.style.display = 'none';
+            licenseError.style.display = 'none';
+        }
+
+        // License search button click handler
+        searchLicenseBtn.addEventListener('click', () => {
+            const licenseNum = licenseInput.value.trim();
+            if (!licenseNum) {
+                licenseError.textContent = 'Please enter your license number';
+                licenseError.style.display = 'block';
+                licenseSuccess.style.display = 'none';
+                clearLicenseInfo();
+                currentLicenseData = null;
+                return;
+            }
+
+            licenseError.style.display = 'none';
+            licenseSuccess.style.display = 'none';
+            clearLicenseInfo();
+            showAlert('Verifying license...', '');
+
+            verifyLicense(licenseNum)
+                .then(license => {
+                    currentLicenseData = license;
+                    displayLicenseInfo(license);
+                    showAlert('');
+                })
+                .catch(err => {
+                    currentLicenseData = null;
+                    clearLicenseInfo();
+                    showAlert(err.message, 'error');
+                    licenseError.textContent = err.message;
+                    licenseError.style.display = 'block';
+                    licenseSuccess.style.display = 'none';
+                });
+        });
+
+        // Mock authenticate user function
+        function authenticateUser(email, password, licenseData) {
+            return new Promise((resolve, reject) => {
+                // Simulate network/server delay
+                setTimeout(() => {
+                    // Dummy auth logic: accept only if license active, email includes "admin" and password is "password123"
+                    if (
+                        licenseData.status === 'Active' &&
+                        email.toLowerCase().includes('admin') &&
+                        password === 'password123'
+                    ) {
+                        resolve({ success: true, message: 'Login successful' });
+                    } else {
+                        reject(new Error('Invalid credentials or inactive license'));
+                    }
+                }, 1200);
+            });
+        }
+
+        // Form submission handler
+        loginForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            if (!validateForm()) {
+                return;
+            }
+
+            const email = emailInput.value.trim();
+            const password = passwordInput.value;
+            const licenseData = currentLicenseData;
+
+            showLoading();
+            showAlert('', ''); // Clear previous alerts
+
+            authenticateUser(email, password, licenseData)
+                .then(response => {
+                    hideLoading();
+                    showAlert('Login successful! Redirecting...', 'success');
+
+                    // Redirect to dashboard or homepage after short delay
+                    setTimeout(() => {
+                        // For demo: just alert and reset
+                        // Replace with actual redirect:
+                        window.location.href = 'admin.html';
+                    }, 1500);
+                })
+                .catch(error => {
+                    hideLoading();
+                    showAlert(error.message || 'Login failed. Please try again.', 'error');
+                });
+        });
+    </script>
+</body>
+</html>

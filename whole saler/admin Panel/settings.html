@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Settings Page</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #c3cfe2, #c3cce2);
+      color: #333;
+    }
+    .sidebar {
+      width: 220px;
+      height: 100vh;
+      position: fixed;
+      background-color: #5e60ce;
+      color: white;
+      padding: 20px;
+    }
+    .sidebar h2 { font-size: 22px; margin-bottom: 20px; }
+    .sidebar ul { list-style: none; padding: 0; margin: 0; }
+    .sidebar ul li { margin-bottom: 15px; }
+    .nav-link {
+      color: white;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      font-size: 16px;
+      padding: 8px 10px;
+      border-radius: 6px;
+      transition: background 0.3s;
+    }
+    .nav-link:hover, .nav-link:focus {
+      background-color: #4b4dcf;
+    }
+    .nav-link.active {
+      background-color: #4345c4;
+      font-weight: bold;
+    }
+    .main {
+      margin-left: 240px;
+      padding: 20px;
+      min-height: 100vh;
+      background-color: #f7f9fc;
+    }
+    .card {
+      background-color: white;
+      padding: 20px;
+      border-radius: 12px;
+      margin-bottom: 30px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    .form-group {
+      margin-bottom: 15px;
+    }
+    label { display: block; margin-bottom: 5px; font-weight: 600; }
+    input, textarea, select {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+    button, .btn {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 6px;
+      background-color: #5e60ce;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:hover, .btn:hover {
+      background-color: #4345c4;
+    }
+    .btn-danger {
+      background-color: #e63946;
+    }
+    .btn-danger:hover {
+      background-color: #c52f3a;
+    }
+    .confirmation-message {
+      margin-top: 10px;
+      color: green;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+    th, td {
+      padding: 12px;
+      border-bottom: 1px solid #ddd;
+    }
+    th { background-color: #f5f5f5; text-align: left; }
+    .badge-success { color: green; }
+    .badge-warning { color: orange; }
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 14px;
+      margin-right: 5px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background-color: #5e60ce;
+      color: white;
+    }
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.5);
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+    }
+    .modal-content {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      width: 90%;
+      max-width: 400px;
+    }
+    @media (max-width: 768px) {
+      .sidebar { width: 100%; position: relative; height: auto; }
+      .main { margin-left: 0; }
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <h2>Admin Panel</h2>
+    <ul>
+      <li><a href="admin.html" class="nav-link">📊 Dashboard</a></li>
+      <li><a href="inventory.html" class="nav-link">💊 Inventory</a></li>
+      <li><a href="prescriptions.html" class="nav-link">📋 Prescriptions</a></li>
+      <li><a href="customers.html" class="nav-link">👥 Customers</a></li>
+      <li><a href="orders.html" class="nav-link">📦 Orders</a></li>
+      <li><a href="reports.html" class="nav-link">📈 Reports</a></li>
+      <li><a href="profile.html" class="nav-link active" span class="nav-icon">👤</span>profile</a></li>
+      <li><a href="settings.html" class="nav-link"><span class="nav-icon">⚙️</span> Settings</a></li>
+      
+    </ul>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main">
+
+    <!-- General Settings -->
+    <div class="card">
+      <h3>General Settings</h3>
+      <form id="general-settings-form">
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="pharmacy-name">Pharmacy Name</label>
+            <input type="text" id="pharmacy-name" required value="PharmaCare">
+          </div>
+          <div class="form-group">
+            <label for="license">License Number</label>
+            <input type="text" id="license" required value="PH123456789">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="address">Address</label>
+          <textarea id="address" rows="3" required>123 Medical Street</textarea>
+        </div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="phone">Phone</label>
+            <input type="tel" id="phone" required value="+91 9876543210">
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" required value="admin@pharmacare.com">
+          </div>
+        </div>
+        <button type="submit">Save</button>
+        <div id="general-settings-confirmation" class="confirmation-message"></div>
+      </form>
+    </div>
+
+    <!-- User Management -->
+    <div class="card">
+      <h3>User Management</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>User</th>
+            <th>Role</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="userTableBody">
+          <tr>
+            <td>John Doe</td>
+            <td>Administrator</td>
+            <td><span class="badge-success">Active</span></td>
+            <td>
+              <button class="btn-sm btn-primary edit-user-btn">Edit</button>
+              <button class="btn-sm btn-danger">Delete</button>
+            </td>
+          </tr>
+          <tr>
+            <td>Jane Smith</td>
+            <td>Pharmacist</td>
+            <td><span class="badge-warning">Inactive</span></td>
+            <td>
+              <button class="btn-sm btn-primary edit-user-btn">Edit</button>
+              <button class="btn-sm btn-danger">Delete</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Notifications -->
+    <div class="card">
+      <h3>Notifications</h3>
+      <form id="notifications-form">
+        <div class="form-group">
+          <label><input type="checkbox" checked> Email Notifications</label>
+        </div>
+        <div class="form-group">
+          <label><input type="checkbox"> SMS Notifications</label>
+        </div>
+        <button type="submit">Save Notifications</button>
+        <div id="notifications-confirmation" class="confirmation-message"></div>
+      </form>
+    </div>
+
+    <!-- System Configuration -->
+    <div class="card">
+      <h3>System Configuration</h3>
+      <form id="system-settings-form">
+        <div class="grid-2">
+          <div class="form-group">
+            <label>Currency</label>
+            <select name="currency">
+              <option value="INR">₹ Indian Rupee (INR)</option>
+              <option value="USD">$ US Dollar (USD)</option>
+              <option value="EUR">€ Euro (EUR)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Time Zone</label>
+            <select name="timezone">
+              <option value="IST">Asia/Kolkata (IST)</option>
+              <option value="UTC">UTC</option>
+              <option value="PST">America/Los_Angeles (PST)</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label>Date Format</label>
+            <select name="date-format">
+              <option value="DD/MM/YYYY">DD/MM/YYYY</option>
+              <option value="MM/DD/YYYY">MM/DD/YYYY</option>
+              <option value="YYYY-MM-DD">YYYY-MM-DD</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Language</label>
+            <select name="language">
+              <option value="english">English</option>
+              <option value="hindi">हिंदी</option>
+              <option value="tamil">தமிழ்</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit" class="btn">Save System Settings</button>
+      </form>
+    </div>
+
+  </div>
+
+  <!-- Modal for User Management -->
+  <div id="userManagementModal" class="modal">
+    <div class="modal-content">
+      <h3>Edit User</h3>
+      <form id="userManagementForm">
+        <div class="form-group">
+          <label for="userName">Name</label>
+          <input id="userName" required>
+        </div>
+        <div class="form-group">
+          <label for="userRole">Role</label>
+          <select id="userRole" required>
+            <option value="">Select role</option>
+            <option value="Administrator">Administrator</option>
+            <option value="Pharmacist">Pharmacist</option>
+            <option value="Assistant">Assistant</option>
+          </select>
+        </div>
+        <button type="submit" class="btn">Save</button>
+        <button type="button" id="closeUserMgmtBtn" class="btn btn-danger">Close</button>
+        <div id="userManagementConfirmation" class="confirmation-message"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- JavaScript -->
+  <script>
+    // General Settings AJAX
+window.addEventListener('DOMContentLoaded', () => {
+  fetch('fetch_settings.php')
+    .then(res => res.json())
+    .then(data => {
+      if (!data.error) {
+        document.getElementById('pharmacy-name').value = data.pharmacy_name || '';
+        document.getElementById('license').value = data.license_number || '';
+        document.getElementById('address').value = data.address || '';
+        document.getElementById('phone').value = data.phone || '';
+        document.getElementById('email').value = data.email || '';
+        // You can do similar for other settings...
+      } else {
+        console.error('Settings not found:', data.error);
+      }
+    })
+    .catch(err => console.error('Error fetching settings:', err));
+});
+  </script>
+
+</body>
+</html>

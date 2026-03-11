@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Checkout</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <style>
+    body {
+      background-color: #f8f9fa;
+      padding: 30px;
+    }
+    .checkout-container {
+      background-color: #fff;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+      max-width: 700px;
+      margin: auto;
+    }
+    .section-title {
+      margin-bottom: 20px;
+      font-weight: bold;
+    }
+    .summary-box {
+      background-color: #f1f1f1;
+      padding: 15px;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="checkout-container">
+  <h2 class="mb-4">Checkout</h2>
+
+  <!-- Order Summary -->
+  <div class="mb-4">
+    <h5 class="section-title">Order Summary</h5>
+    <div id="order-summary" class="summary-box"></div>
+  </div>
+
+  <!-- Shipping Information -->
+  <div>
+    <h5 class="section-title">Shipping Information</h5>
+    <form id="checkout-form">
+      <div class="mb-3">
+        <label for="fullName" class="form-label">Full Name</label>
+        <input type="text" class="form-control" id="fullName" required>
+      </div>
+      <div class="mb-3">
+        <label for="address" class="form-label">Address</label>
+        <textarea class="form-control" id="address" rows="2" required></textarea>
+      </div>
+      <div class="mb-3">
+        <label for="phone" class="form-label">Phone Number</label>
+        <input type="tel" class="form-control" id="phone" required>
+      </div>
+      <button type="submit" class="btn btn-success w-100">Confirm and Place Order</button>
+    </form>
+  </div>
+</div>
+
+<script>
+  const cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+  function renderSummary() {
+    const summaryContainer = document.getElementById("order-summary");
+    if (cart.length === 0) {
+      summaryContainer.innerHTML = "<p>Your cart is empty.</p>";
+      return;
+    }
+
+    let total = 0;
+    summaryContainer.innerHTML = cart.map(item => {
+      const subtotal = item.price * item.quantity;
+      total += subtotal;
+      return `
+        <div class="d-flex justify-content-between">
+          <div>${item.name} (x${item.quantity})</div>
+          <div>₹${subtotal}</div>
+        </div>`;
+    }).join("") + `
+      <hr>
+      <div class="d-flex justify-content-between fw-bold">
+        <div>Total:</div>
+        <div>₹${total}</div>
+      </div>`;
+  }
+
+  document.getElementById("checkout-form").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const name = document.getElementById("fullName").value.trim();
+    const address = document.getElementById("address").value.trim();
+    const phone = document.getElementById("phone").value.trim();
+
+    if (!name || !address || !phone) {
+      alert("Please fill in all shipping information.");
+      return;
+    }
+
+    const trackingCode = "TRK" + Math.floor(100000 + Math.random() * 900000);
+
+    const orderDetails = {
+      name,
+      address,
+      phone,
+      cart,
+      trackingCode
+    };
+
+    localStorage.setItem("lastOrder", JSON.stringify(orderDetails));
+    localStorage.setItem("trackingCode", trackingCode);
+    localStorage.removeItem("cart");
+
+    window.location.href = "tracking.html";
+  });
+
+  document.addEventListener("DOMContentLoaded", renderSummary);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>View Customers - Pharmacy Admin</title>
+  <link rel="stylesheet" href="css/view-customers.css" />
+</head>
+<body>
+  <div class="admin-container">
+    <aside class="sidebar">
+      <h2>Pharmacy Admin</h2>
+      <ul>
+        <li><a href="admin_home.html">Dashboard</a></li>
+        <li><a href="manage_medicines.html">Manage Medicines</a></li>
+        <li><a href="manage-orders.html">Manage Orders</a></li>
+        <li><a href="view-customers.html" class="active">View Customers</a></li>
+        <li><a href="analytics.html">Reports & Analytics</a></li>
+         <li><a href="notifications.html">Notifications</a></li>
+        <li><a href="admin_profile.html">Profile</a></li>
+        <li><a href="#" id="logout">Logout</a></li>
+      </ul>
+    </aside>
+
+    <main class="main-content">
+      <h1>Customers List</h1>
+      <section class="table-section">
+        <table id="customersTable">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Phone</th>
+              <th>Address</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/view-customers.js"></script>
+</body>
+</html>

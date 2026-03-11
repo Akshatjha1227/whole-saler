@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Manage Orders - Pharmacy Admin</title>
+  <link rel="stylesheet" href="css/manage-orders.css" />
+</head>
+<body>
+  <div class="admin-container">
+    <aside class="sidebar">
+      <h2>Pharmacy Admin</h2>
+      <ul>
+        <li><a href="admin.html">Dashboard</a></li>
+        <li><a href="manage-medicines.html">Manage Medicines</a></li>
+        <li><a href="manage-orders.html" class="active">Manage Orders</a></li>
+        <li><a href="view-customers.html">View Customers</a></li>
+        <li><a href="analytics.html">Reports & Analytics</a></li>
+         <li><a href="notifications.html">Notifications</a></li>
+        <li><a href="admin_profile.html">Profile</a></li>
+        <li><a href="#" id="logout">Logout</a></li>
+      </ul>
+    </aside>
+
+    <main class="main-content">
+      <h1>Manage Orders</h1>
+
+      <section class="table-section">
+        <h2>Orders List</h2>
+        <table id="ordersTable">
+          <thead>
+            <tr>
+              <th>Order ID</th>
+              <th>Customer</th>
+              <th>Items</th>
+              <th>Total (₹)</th>
+              <th>Date</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/manage-orders.js"></script>
+</body>
+</html>

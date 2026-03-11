@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Notifications - Pharmacy Admin</title>
+  <link rel="stylesheet" href="css/notifications.css" />
+</head>
+<body>
+  <div class="admin-container">
+    <aside class="sidebar">
+      <h2>Pharmacy Admin</h2>
+      <ul>
+        <li><a href="admin.html">Dashboard</a></li>
+        <li><a href="manage_medicines.html">Manage Medicines</a></li>
+        <li><a href="manage-orders.html">Manage Orders</a></li>
+        <li><a href="view-customers.html">View Customers</a></li>
+        <li><a href="analytics.html">Reports & Analytics</a></li>
+        <li><a href="notifications.html" class="active">Notifications</a></li>
+        <li><a href="admin-profile.html">Profile</a></li>
+        <li><a href="#" onclick="logout()">Logout</a></li>
+      </ul>
+    </aside>
+
+    <main class="main-content">
+      <h1>Notifications</h1>
+      <section class="notifications-list" id="notificationsList">
+        <!-- Notifications will be inserted here by JS -->
+      </section>
+    </main>
+  </div>
+
+  <script src="js/notifications.js"></script>
+</body>
+</html>

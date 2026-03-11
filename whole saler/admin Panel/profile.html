@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin Profile</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #dee2ff, #edf2fb);
+    }
+
+    .sidebar {
+      width: 220px;
+      height: 100vh;
+      position: fixed;
+      background-color: #5e60ce;
+      color: white;
+      padding: 20px;
+    }
+
+    .sidebar h2 {
+      font-size: 22px;
+      margin-bottom: 20px;
+    }
+
+    .sidebar ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .sidebar ul li {
+      margin-bottom: 15px;
+    }
+
+    .sidebar ul li a {
+      color: white;
+      text-decoration: none;
+      font-size: 16px;
+    }
+
+    .main {
+      margin-left: 240px;
+      padding: 40px;
+    }
+
+    .profile-container {
+      background: #ffffff;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      max-width: 600px;
+      margin: auto;
+      text-align: center;
+    }
+
+    .profile-photo {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid #5e60ce;
+      margin-bottom: 20px;
+    }
+
+    .profile-info h2 {
+      margin: 10px 0;
+      color: #5e60ce;
+    }
+
+    .profile-info p {
+      margin: 4px 0;
+      font-size: 16px;
+      color: #333;
+    }
+
+    .profile-buttons {
+      margin-top: 20px;
+    }
+
+    .profile-buttons button {
+      background: #5e60ce;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      margin: 5px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .profile-buttons button:hover {
+      background: #4345c4;
+    }
+
+    @media (max-width: 768px) {
+      .main {
+        margin-left: 0;
+        padding: 20px;
+      }
+
+      .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <nav class="sidebar">
+    <h2>Admin Panel</h2>
+    <ul>
+      <li><a href="admin.html">📊 Dashboard</a></li>
+      <li><a href="inventory.html">💊 Inventory</a></li>
+      <li><a href="prescriptions.html">📋 Prescriptions</a></li>
+      <li><a href="customers.html">👥 Customers</a></li>
+      <li><a href="orders.html">📦 Orders</a></li>
+      <li><a href="reports.html">📈 Reports</a></li>
+      <li><a href="profile.html"><strong>👤 Profile</strong></a></li>
+      <li><a href="settings.html">⚙️ Settings</a></li>
+    </ul>
+  </nav>
+
+  <!-- Main Profile Content -->
+  <main class="main">
+    <div class="profile-container">
+      <img id="profilePhoto" src="uploads/default.png" alt="Profile Photo" class="profile-photo" />
+      <div class="profile-info">
+        <h2 id="ownerName">Owner Name</h2>
+        <p><strong>Pharmacy Name:</strong> <span id="pharmacyName">Loading...</span></p>
+        <p><strong>Email:</strong> <span id="email">Loading...</span></p>
+        <p><strong>License No:</strong> <span id="licenseNumber">Loading...</span></p>
+      </div>
+      <div class="profile-buttons">
+        <button onclick="window.location.href='profile_update.html'">Update Profile</button>
+        <button onclick="window.location.href='change_password.html'">Change Password</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- JS to Load Profile from Backend -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      fetch("get_profile.php")
+        .then(res => res.json())
+        .then(data => {
+          document.getElementById("ownerName").textContent = data.owner_name || "N/A";
+          document.getElementById("pharmacyName").textContent = data.pharmacy_name || "N/A";
+          document.getElementById("email").textContent = data.email || "N/A";
+          document.getElementById("licenseNumber").textContent = data.license_number || "N/A";
+          document.getElementById("profilePhoto").src = data.photo_path || "uploads/default.png";
+        })
+        .catch(err => {
+          console.error("Error loading profile:", err);
+          alert("Failed to load profile data.");
+        });
+    });
+  </script>
+
+</body>
+</html>

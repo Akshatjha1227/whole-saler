@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pharmacy Admin - Analytics & Reports</title>
+  <link rel="stylesheet" href="css/analytics.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="admin-container">
+    <aside class="sidebar">
+      <h2>Pharmacy Admin</h2>
+      <ul>
+        <li><a href="admin.html">Dashboard</a></li>
+        <li><a href="manage-medicines.html">Manage Medicines</a></li>
+        <li><a href="manage-orders.html">Manage Orders</a></li>
+        <li><a href="view-customers.html">View Customers</a></li>
+        <li><a href="analytics.html" class="active">Analytics & Reports</a></li>
+         <li><a href="notifications.html" class="active">Notifications</a></li>
+        <li><a href="admin-profile.html">Profile</a></li>
+        <li><a href="#" id="logout">Logout</a></li>
+      </ul>
+    </aside>
+
+    <main class="main-content">
+      <h1>Analytics & Reports</h1>
+
+      <section class="chart-section">
+        <h2>Monthly Sales Revenue</h2>
+        <canvas id="salesChart"></canvas>
+      </section>
+
+      <section class="chart-section">
+        <h2>Orders Status</h2>
+        <canvas id="ordersChart"></canvas>
+      </section>
+
+      <section class="chart-section">
+        <h2>Top Selling Medicines</h2>
+        <canvas id="medicinesChart"></canvas>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/analytics.js"></script>
+</body>
+</html>
